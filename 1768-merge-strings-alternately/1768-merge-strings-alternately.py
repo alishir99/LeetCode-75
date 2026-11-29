@@ -1,11 +1,10 @@
 class Solution:
     def mergeAlternately(self, word1: str, word2: str) -> str:
-        out = ""
-        i=j=0
-        while i<len(word1) and j<len(word2): 
-            out = out+(word1[i])
+        out = []
+        i=0
+        while i<len(word1) and i<len(word2): 
+            out.append(word1[i])
+            out.append(word2[i])
             i +=1
-            out = out+(word2[j])
-            j +=1
-        out = out+word1[i:] if i <len(word1) else out+word2[j:]
-        return out
+        out.extend(word1[i:] or word2[i:])
+        return ''.join(out)
