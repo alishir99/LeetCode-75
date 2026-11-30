@@ -1,9 +1,7 @@
 class Solution:
     def longestCommonPrefix(self, strs: list[str]) -> str:
-        out = ''
-        for chars in zip(*strs):
-            if len(set(chars))==1:
-                out +=chars[0]
-            else:
-                break
-        return out
+        prefix = strs[0]
+        for i in range(1, len(strs)): 
+            while not strs[i].startswith(prefix):
+                prefix =prefix[:-1]
+        return prefix
