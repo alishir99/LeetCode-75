@@ -1,7 +1,7 @@
 class Solution:
     def spiralOrder(self, matrix: list[list[int]]) -> list[int]:
-        out = []
+        output = []
         while matrix: 
-            out.extend(matrix.pop(0))
+            output.extend(matrix.pop(0))
             matrix = list(zip(*matrix))[::-1]
-        return out
+        return output
