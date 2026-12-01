@@ -3,15 +3,18 @@ class Solution:
         """
         Do not return anything, modify matrix in-place instead.
         """
-        zero_row = set()
-        zero_col = set()
-        for r in range(len(matrix)):
-            for c in range(len(matrix[0])):
-                if matrix[r][c] == 0:
-                    zero_row.add(r)
-                    zero_col.add(c)
-        for r in zero_row:
-            matrix[r] = [0]*len(matrix[0])
-        for c in zero_col:
-            for i in range(len(matrix)):
-                matrix[i][c] = 0 
+        row = len(matrix)
+        col = len(matrix[0])
+        zero_row = []
+        zero_col = []
+        for i in range(row): 
+            for j in range(col): 
+                if matrix[i][j] == 0: 
+                    zero_row.append(i)
+                    zero_col.append(j)
+        for i in zero_row: 
+            matrix[i] = [0]*col
+        for j in zero_col: 
+            for i in range(row): 
+                matrix[i][j] = 0
+        
