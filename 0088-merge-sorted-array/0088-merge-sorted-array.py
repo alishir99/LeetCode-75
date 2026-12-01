@@ -3,14 +3,14 @@ class Solution:
         """
         Do not return anything, modify nums1 in-place instead.
         """
-        i = j = 0
-        temp = []
-        while i !=m and j !=n: 
-            if nums1[i]<nums2[j]: 
-                temp.append(nums1[i])
-                i +=1
+        i = m-1
+        j = n-1
+        k = m+n-1
+        while j >=0: 
+            if i>=0 and nums2[j]<nums1[i]:
+                nums1[k] = nums1[i]
+                i -=1
             else: 
-                temp.append(nums2[j])
-                j +=1
-        temp = temp+nums1[i:m] + nums2[j:n]
-        nums1[:] = temp  
+                nums1[k] = nums2[j]
+                j -=1
+            k -=1
