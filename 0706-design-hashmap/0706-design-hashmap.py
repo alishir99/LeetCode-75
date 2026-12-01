@@ -4,25 +4,26 @@ class MyHashMap:
         self.arr = [[] for _ in range(1000)]
 
     def put(self, key: int, value: int) -> None:
-        bucket = self.arr[key%1000]
-        for pair in bucket: 
-            if key == pair[0]:
-                pair[1] = value
+        buckets = self.arr[key%1000]
+        for pair in buckets: 
+            if pair[0] == key:
+                pair[1] = value 
                 return 
-        bucket.append([key, value])
+        buckets.append([key, value])
 
     def get(self, key: int) -> int:
-        bucket = self.arr[key%1000]
-        for pair in bucket: 
-            if key == pair[0]: return pair[1]
+        buckets = self.arr[key%1000]
+        for pair in buckets: 
+            if pair[0] == key: 
+                return pair[1] 
         return -1
 
     def remove(self, key: int) -> None:
-        bucket = self.arr[key%1000]
-        for pair in bucket:
-            if key == pair[0]: 
-                bucket.remove(pair)
-                break
+        buckets = self.arr[key%1000]
+        for pair in buckets: 
+            if pair[0]==key:
+                buckets.remove(pair)
+                break 
 
 
 # Your MyHashMap object will be instantiated and called as such:
