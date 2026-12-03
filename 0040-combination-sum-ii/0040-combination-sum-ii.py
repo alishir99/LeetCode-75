@@ -1,21 +1,19 @@
 class Solution:
     def combinationSum2(self, candidates: list[int], target: int) -> list[list[int]]:
-        out = [] 
-        stack = [] 
         candidates.sort()
-        def dfs(i,  rem): 
-            if rem <0: 
+        output = []
+        stack =[]
+        def dfs(i, r): 
+            if r==0: 
+                output.append(stack[:])
                 return 
-            if rem ==0: 
-                out.append(stack[:])
+            if r <0: 
                 return 
-            else: 
-                for j in range(i, len(candidates)):
-                    if j>i and candidates[j] == candidates[j-1]: continue  
-                    if candidates[j]>rem: break
-                    stack.append(candidates[j])
-                    dfs(j+1, rem-candidates[j])
-                    stack.pop()
-        
+            for j in range(i, len(candidates)): 
+                if j>i and candidates[j]==candidates[j-1]: 
+                    continue 
+                stack.append(candidates[j])
+                dfs(j+1, r-candidates[j])
+                stack.pop()
         dfs(0, target)
-        return out
+        return output
