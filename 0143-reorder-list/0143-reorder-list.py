@@ -24,6 +24,7 @@ class Solution:
         while prev:
             temp1 = head.next
             temp2 = prev.next 
-            head.next, prev.next = prev, head.next
+            head.next= prev 
+            prev.next = temp1
             head = temp1
             prev = temp2
