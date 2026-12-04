@@ -9,7 +9,7 @@ class Solution:
     def guessNumber(self, n: int) -> int:
         l, h = 1, n
      
-        while True: 
+        while l<=h: 
             middle = (l+h)//2
             g = guess(middle)
             if g ==0: return middle
