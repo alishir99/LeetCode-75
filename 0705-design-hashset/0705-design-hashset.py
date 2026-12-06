@@ -1,23 +1,28 @@
 class MyHashSet:
 
     def __init__(self):
-       self.arr = [[] for _ in range(1000)]
-       
+        self.set = [[] for _ in range(1000)]
+
     def add(self, key: int) -> None:
-        bucket = self.arr[key%1000]
-        if key not in bucket:
-            bucket.append(key)
+        buckets = self.set[key%1000]
+        for i in buckets: 
+            if i == key: 
+                return 
+        buckets.append(key)
 
     def remove(self, key: int) -> None:
-        bucket = self.arr[key%1000]
-        if key in bucket: 
-            bucket.remove(key)
-
+        buckets = self.set[key%1000]
+        for i in buckets: 
+            if i == key: 
+                buckets.remove(key)
+            
 
     def contains(self, key: int) -> bool:
-        bucket = self.arr[key%1000]
-        return key in bucket
-        
+        buckets = self.set[key%1000]
+        for i in buckets: 
+            if i == key: 
+                return True 
+        return False 
 
 
 # Your MyHashSet object will be instantiated and called as such:
