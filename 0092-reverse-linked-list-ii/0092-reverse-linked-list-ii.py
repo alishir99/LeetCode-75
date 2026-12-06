@@ -11,17 +11,24 @@ class Solution(object):
         :type right: int
         :rtype: Optional[ListNode]
         """
-        dummy = ListNode(0, head) 
-        before = dummy 
+        dummy = ListNode(0,head) 
+        old = dummy 
         for _ in range(left-1): 
-            before = before.next 
-        prev, cur = None, before.next 
+            old = old.next 
+        left_node = old 
+
         for _ in range(right-left+1): 
-            nxt = cur.next 
-            cur.next = prev 
-            prev = cur
-            cur= nxt 
-        before.next.next = cur
-        before.next = prev
-        return dummy.next 
+            old = old.next 
+        right_node = old 
+       
+        prev, curr = None, left_node.next
+        while prev != right_node: 
+            nxt = curr.next 
+            curr.next = prev
+            prev = curr
+            curr = nxt
+     
         
+        left_node.next.next = curr
+        left_node.next = prev
+        return dummy.next 
