@@ -1,9 +1,8 @@
 class Solution:
     def removeElement(self, nums: list[int], val: int) -> int:
-        stack = [] 
-        k = 0
-        for n in nums: 
-            if n !=val: 
-                nums[k] = n
-                k +=1
-        return k
+        l = 0
+        for i in range(len(nums)): 
+            if nums[i] != val: 
+                nums[l] = nums[i]
+                l +=1
+        return l
