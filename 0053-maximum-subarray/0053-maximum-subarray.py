@@ -1,10 +1,11 @@
 class Solution:
     def maxSubArray(self, nums: list[int]) -> int:
-        cur = 0
-        best = nums[0]
-        for i,n in enumerate(nums): 
-            if cur <0: 
-                cur = 0
-            cur +=n
-            best = max(best, cur)
-        return best 
+        output = nums[0]
+        s = 0
+        for n in nums: 
+            if s<0: 
+                s = n
+            else: 
+                s +=n
+            output = max(output, s)
+        return output 
