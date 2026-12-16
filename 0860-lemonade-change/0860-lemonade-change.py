@@ -1,19 +1,18 @@
 class Solution:
     def lemonadeChange(self, bills: list[int]) -> bool:
-        five = 0
-        ten = 0 
-        for b in bills: 
-            if b == 5: 
-                five +=1
-            elif b == 10:
-                if five == 0: return False
-                ten +=1
-                five -=1
+        f = t = 0
+        for b in bills:
+            if b==5: f+=1
+            elif b == 10: 
+                if f ==0: return False 
+                f -=1
+                t +=1
             else: 
-                if ten>=1 and five >=1: 
-                    ten -=1
-                    five -=1
-                elif five >=3: 
-                    five -=3
-                else: return False 
+                if t >=1 and f >=1: 
+                    f -=1
+                    t -=1 
+                elif f >=3: 
+                    f -=3
+                else: 
+                    return False 
         return True 
